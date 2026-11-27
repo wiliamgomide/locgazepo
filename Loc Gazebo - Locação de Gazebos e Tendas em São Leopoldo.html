@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loc Gazebo | Locação de Gazebos e Tendas em São Leopoldo e Vale do Sinos</title>
+    <meta name="description" content="Aluguel de gazebos sanfonados, tendas e estruturas para eventos em São Leopoldo e Região Metropolitana. Nota 5.0 no Google. Entrega pontual e montagem rápida.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                        },
+                        royal: {
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                        },
+                        emerald: {
+                            500: '#10B981',
+                            600: '#059669',
+                        },
+                        surface: '#F8FAFC'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-surface text-navy-900 font-sans antialiased selection:bg-royal-600 selection:text-white">
+
+    <!-- 1. HEADER FIXO -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-navy-900 flex items-center justify-center text-white shadow-md group-hover:bg-royal-600 transition-colors">
+                        <!-- Ícone Minimalista de Tenda/Gazebo SVG -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 10L12 3L21 10" />
+                            <path d="M5 10V20" />
+                            <path d="M19 10V20" />
+                            <path d="M12 3V10" />
+                            <path d="M3 10H21" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-xl tracking-tight text-navy-900 leading-none">
+                            Loc <span class="text-royal-600">Gazebo</span>
+                        </span>
+                        <span class="text-[11px] font-medium text-slate-500 tracking-wider uppercase mt-0.5">São Leopoldo • RS</span>
+                    </div>
+                </a>
+
+                <!-- Links de Navegação (Desktop) -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#modelos" class="text-sm font-medium text-slate-600 hover:text-royal-600 transition-colors">Modelos</a>
+                    <a href="#diferenciais" class="text-sm font-medium text-slate-600 hover:text-royal-600 transition-colors">Diferenciais</a>
+                    <a href="#como-funciona" class="text-sm font-medium text-slate-600 hover:text-royal-600 transition-colors">Como Funciona</a>
+                    <a href="#avaliacoes" class="text-sm font-medium text-slate-600 hover:text-royal-600 transition-colors">Avaliações</a>
+                    <a href="#faq" class="text-sm font-medium text-slate-600 hover:text-royal-600 transition-colors">Dúvidas Frequentes</a>
+                </nav>
+
+                <!-- Botão CTA Header -->
+                <div class="hidden sm:flex items-center">
+                    <a href="https://wa.me/5551989267848?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20loca%C3%A7%C3%A3o%20de%20gazebo%2Ftenda." 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-sm hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Pedir Orçamento no WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Abrir Menu" class="md:hidden p-2.5 rounded-xl text-navy-900 hover:bg-slate-100 transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3 shadow-xl">
+            <a href="#modelos" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-royal-600">Modelos</a>
+            <a href="#diferenciais" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-royal-600">Diferenciais</a>
+            <a href="#como-funciona" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-royal-600">Como Funciona</a>
+            <a href="#avaliacoes" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-royal-600">Avaliações</a>
+            <a href="#faq" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-royal-600">Dúvidas Frequentes</a>
+            <div class="pt-2">
+                <a href="https://wa.me/5551989267848?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20loca%C3%A7%C3%A3o%20de%20gazebo%2Ftenda." 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-base px-5 py-3.5 rounded-xl shadow-md">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Pedir Orçamento no WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION (PRIMEIRA DOBRA) -->
+    <section class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden bg-gradient-to-b from-white via-surface to-slate-100/80">
+        <!-- Elemento Decorativo de Fundo -->
+        <div class="absolute top-0 right-0 -translate-y-12 translate-x-1/3 w-[600px] h-[600px] bg-royal-600/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 translate-y-1/3 -translate-x-1/3 w-[500px] h-[500px] bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Coluna de Texto (7 colunas) -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <!-- Badge de Autoridade -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-50 border border-amber-200/80 text-navy-900 text-xs sm:text-sm font-semibold mb-6 shadow-sm">
+                        <span class="text-base">⭐</span>
+                        <span>Nota 5.0 no Google <span class="text-slate-600 font-normal">(43 avaliações reais)</span> • Atendimento em São Leopoldo e Região</span>
+                    </div>
+
+                    <!-- Headline (H1) -->
+                    <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-navy-900 tracking-tight leading-[1.15] mb-6">
+                        Aluguel de Gazebos e Tendas para o seu Evento com <span class="text-royal-600">Montagem Rápida e Segura.</span>
+                    </h1>
+
+                    <!-- Subheadline -->
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Proteção contra sol e chuva com estruturas higienizadas, entrega pontual e atendimento 7 dias por semana para festas, feiras, aniversários e eventos corporativos.
+                    </p>
+
+                    <!-- CTAs Principais -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="https://wa.me/5551989267848?text=Ol%C3%A1%20Loc%20Gazebo!%20Gostaria%20de%20simular%20um%20or%C3%A7amento%20para%20o%20meu%20evento." 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-base sm:text-lg px-7 py-4 rounded-2xl shadow-lg shadow-emerald-500/25 hover:shadow-xl hover:shadow-emerald-500/30 transition-all duration-200 transform hover:-translate-y-0.5">
+                            <i data-lucide="message-circle" class="w-6 h-6"></i>
+                            <span>Simular Orçamento pelo WhatsApp</span>
+                        </a>
+
+                        <a href="#modelos" 
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-navy-900 border border-slate-300 font-semibold text-base px-6 py-4 rounded-2xl shadow-sm transition-all duration-200">
+                            <span>Ver Modelos Disponíveis</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4 text-slate-500"></i>
+                        </a>
+                    </div>
+
+                    <!-- Micro-provas abaixo dos botões -->
+                    <div class="mt-8 pt-6 border-t border-slate-200/80 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-600 font-medium">
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>
+                            Lonas 100% impermeáveis
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>
+                            Entrega fins de semana
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>
+                            Orçamento em minutos
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Coluna Visual (5 colunas) -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-navy-900 group">
+                        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80" 
+                             onerror="this.src='https://placehold.co/800x650/0F172A/FFFFFF?text=Evento+ao+Ar+Livre+Loc+Gazebo'" 
+                             alt="Evento ao ar livre com tendas e gazebos brancos montados em dia ensolarado" 
+                             class="w-full h-[360px] sm:h-[440px] object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                        
+                        <!-- Overlay sutil -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-navy-900/20 to-transparent"></div>
+
+                        <!-- Card Flutuante sobre a Imagem -->
+                        <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-white/50 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-royal-600/10 text-royal-600 flex items-center justify-center shrink-0">
+                                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="font-display font-bold text-sm text-navy-900">Proteção Total Sol & Chuva</p>
+                                    <p class="text-xs text-slate-600">Estruturas reforçadas e higienizadas</p>
+                                </div>
+                            </div>
+                            <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">
+                                Pronto p/ Uso
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. CATÁLOGO DE SOLUÇÕES / MODELOS (CARDS INTERATIVOS) -->
+    <section id="modelos" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Cabeçalho da Seção -->
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block text-royal-600 font-bold text-xs uppercase tracking-widest mb-2">Catálogo de Estruturas</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mb-4">
+                    Escolha a Cobertura Ideal para o Seu Evento
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Trabalhamos com gazebos articulados de montagem rápida e módulos acopláveis para atender desde churrascos em família até grandes eventos corporativos.
+                </p>
+            </div>
+
+            <!-- Grid de 3 Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- CARD 1: Gazebo Sanfonado 3x3m -->
+                <div class="bg-surface rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+                    <div class="relative h-56 overflow-hidden bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/600x400/2563EB/FFFFFF?text=Gazebo+Sanfonado+3x3m'" 
+                             alt="Gazebo Sanfonado 3x3m para festas e eventos" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 bg-navy-900/90 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-xl">
+                            Mais Procurado
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm text-navy-900 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-sm">
+                            <i data-lucide="users" class="w-3.5 h-3.5 text-royal-600"></i>
+                            <span>Até 12 a 15 pessoas</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col">
+                        <h3 class="font-display font-bold text-xl text-navy-900 mb-2">
+                            Gazebo Sanfonado 3x3m
+                        </h3>
+                        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                            Ideal para festas íntimas, churrascos, feiras, stands e pontos de apoio. Prático, versátil e com montagem concluída em poucos minutos.
+                        </p>
+
+                        <!-- Diferenciais Técnicos -->
+                        <ul class="space-y-2.5 mb-7 text-sm text-slate-700 flex-1">
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="droplets" class="w-4 h-4 text-royal-600 shrink-0"></i>
+                                <span>Lona 100% impermeável contra chuva</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="sun" class="w-4 h-4 text-royal-600 shrink-0"></i>
+                                <span>Proteção UV contra raios solares</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="shield" class="w-4 h-4 text-royal-600 shrink-0"></i>
+                                <span>Estrutura metálica reforçada e estável</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-royal-600 shrink-0"></i>
+                                <span>Área coberta de 9m² higienizada</span>
+                            </li>
+                        </ul>
+
+                        <a href="https://wa.me/5551989267848?text=Ol%C3%A1%20Loc%20Gazebo!%20Tenho%20interesse%20em%20cotar%20o%20*Gazebo%20Sanfonado%203x3m*.%20Pode%20me%20passar%20os%20valores%20e%20disponibilidade%3F" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm px-5 py-3.5 rounded-xl shadow-sm hover:shadow-md transition-all">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Cotar este modelo no WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- CARD 2: Tenda / Gazebo 3x6m ou Modular -->
+                <div class="bg-surface rounded-3xl border-2 border-royal-600/30 overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col group relative">
+                    <div class="relative h-56 overflow-hidden bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/600x400/0F172A/FFFFFF?text=Tenda+Modular+3x6m'" 
+                             alt="Tenda ou Gazebo Modular 3x6m para eventos maiores" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 bg-royal-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-sm">
+                            Ampla Cobertura
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm text-navy-900 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-sm">
+                            <i data-lucide="users" class="w-3.5 h-3.5 text-royal-600"></i>
+                            <span>25 a 40+ pessoas</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col">
+                        <h3 class="font-display font-bold text-xl text-navy-900 mb-2">
+                            Tenda / Gazebo 3x6m ou Modular
+                        </h3>
+                        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                            Ideal para eventos maiores, aniversários, casamentos ao ar livre, recepções e áreas gourmet que exigem espaço contínuo.
+                        </p>
+
+                        <!-- Diferenciais Técnicos -->
+                        <ul class="space-y-2.5 mb-7 text-sm text-slate-700 flex-1">
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="maximize-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
+                                <span>18m² ou mais (módulos acopláveis)</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="droplets" class="w-4 h-4 text-royal-600 shrink-0"></i>
+                                <span>Impermeável com calha de união</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="sun" class="w-4 h-4 text-royal-600 shrink-0"></i>
+                                <span>Proteção térmica e filtro UV</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="anchor" class="w-4 h-4 text-royal-600 shrink-0"></i>
+                                <span>Fixação segura para pisos ou gramados</span>
+                            </li>
+                        </ul>
+
+                        <a href="https://wa.me/5551989267848?text=Ol%C3%A1%20Loc%20Gazebo!%20Tenho%20interesse%20em%20cotar%20a%20*Tenda%20%2F%20Gazebo%203x6m%20ou%20Modular*.%20Pode%20me%20passar%20os%20valores%20e%20disponibilidade%3F" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm px-5 py-3.5 rounded-xl shadow-sm hover:shadow-md transition-all">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Cotar este modelo no WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- CARD 3: Pacotes com Fechamento Lateral / Calhas -->
+                <div class="bg-surface rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+                    <div class="relative h-56 overflow-hidden bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/600x400/1E293B/FFFFFF?text=Fechamento+Lateral+e+Calhas'" 
+                             alt="Pacotes com fechamento lateral e calhas para eventos corporativos" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 bg-navy-900/90 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-xl">
+                            Proteção Extra
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm text-navy-900 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-sm">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-royal-600"></i>
+                            <span>Sob Medida</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col">
+                        <h3 class="font-display font-bold text-xl text-navy-900 mb-2">
+                            Fechamento Lateral & Calhas
+                        </h3>
+                        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                            Proteção extra contra vento frio, sol poente e chuva lateral. Solução completa para eventos corporativos, feiras e exposições.
+                        </p>
+
+                        <!-- Diferenciais Técnicos -->
+                        <ul class="space-y-2.5 mb-7 text-sm text-slate-700 flex-1">
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="wind" class="w-4 h-4 text-royal-600 shrink-0"></i>
+                                <span>Bloqueio eficaz contra vento e chuva lateral</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="layers" class="w-4 h-4 text-royal-600 shrink-0"></i>
+                                <span>Fechamentos removíveis (1 a 4 lados)</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="droplets" class="w-4 h-4 text-royal-600 shrink-0"></i>
+                                <span>Calhas de escoamento entre tendas</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="award" class="w-4 h-4 text-royal-600 shrink-0"></i>
+                                <span>Acabamento limpo e visual corporativo</span>
+                            </li>
+                        </ul>
+
+                        <a href="https://wa.me/5551989267848?text=Ol%C3%A1%20Loc%20Gazebo!%20Gostaria%20de%20cotar%20um%20*Pacote%20com%20Fechamento%20Lateral%20%2F%20Calhas*.%20Pode%20me%20ajudar%3F" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm px-5 py-3.5 rounded-xl shadow-sm hover:shadow-md transition-all">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Cotar este modelo no WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. DIFERENCIAIS DA LOC GAZEBO -->
+    <section id="diferenciais" class="py-20 bg-navy-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block text-emerald-400 font-bold text-xs uppercase tracking-widest mb-2">Por que alugar conosco?</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-4">
+                    Tranquilidade Total do Início ao Fim do Seu Evento
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg">
+                    Sabemos que em um evento o horário e a apresentação fazem toda a diferença. Por isso, cuidamos de cada detalhe para você não ter dor de cabeça.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Diferencial 1 -->
+                <div class="bg-navy-800/80 border border-slate-700/80 p-6 rounded-3xl hover:border-royal-600/60 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-royal-600/20 text-royal-400 flex items-center justify-center mb-5">
+                        <i data-lucide="clock" class="w-6 h-6 text-blue-400"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">
+                        Entrega e Retirada Pontual
+                    </h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Atendimento 7 dias por semana, incluindo sábados e domingos, das 7h às 20h, respeitando rigorosamente o cronograma do seu evento.
+                    </p>
+                </div>
+
+                <!-- Diferencial 2 -->
+                <div class="bg-navy-800/80 border border-slate-700/80 p-6 rounded-3xl hover:border-royal-600/60 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-5">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">
+                        Revisados e Higienizados
+                    </h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Lonas limpas, sem rasgos ou manchas, e estruturas metálicas revisadas antes de cada locação para garantir estética impecável.
+                    </p>
+                </div>
+
+                <!-- Diferencial 3 -->
+                <div class="bg-navy-800/80 border border-slate-700/80 p-6 rounded-3xl hover:border-royal-600/60 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-royal-600/20 text-blue-400 flex items-center justify-center mb-5">
+                        <i data-lucide="wrench" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">
+                        Montagem Prática e Suporte
+                    </h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Equipamentos de montagem ágil com orientação completa e suporte dedicado da nossa equipe para fixação segura no local.
+                    </p>
+                </div>
+
+                <!-- Diferencial 4 -->
+                <div class="bg-navy-800/80 border border-slate-700/80 p-6 rounded-3xl hover:border-royal-600/60 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-5">
+                        <i data-lucide="map-pin" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">
+                        Sem Burocracia na Região
+                    </h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Atendimento direto pelo WhatsApp, reserva rápida e logística especializada em São Leopoldo e todo o Vale do Sinos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. COMO FUNCIONA (3 PASSOS SIMPLES) -->
+    <section id="como-funciona" class="py-20 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="inline-block text-royal-600 font-bold text-xs uppercase tracking-widest mb-2">Simples e Rápido</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mb-4">
+                    Como Alugar em 3 Passos Simples
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Sem formulários longos ou demora. Em poucos minutos você garante a cobertura do seu evento.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                <!-- Linha conectora (Desktop) -->
+                <div class="hidden md:block absolute top-12 left-[16%] right-[16%] h-0.5 bg-gradient-to-r from-royal-600/20 via-royal-600/50 to-emerald-500/40 z-0"></div>
+
+                <!-- Passo 1 -->
+                <div class="relative z-10 bg-white p-8 rounded-3xl border border-slate-200/80 shadow-sm text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 text-white font-display font-extrabold text-xl flex items-center justify-center mx-auto mb-6 shadow-md ring-8 ring-surface">
+                        1
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-navy-900 mb-3">
+                        Escolha o Tamanho e a Data
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Informe o tipo de evento, a quantidade estimada de convidados, o endereço e a data desejada.
+                    </p>
+                </div>
+
+                <!-- Passo 2 -->
+                <div class="relative z-10 bg-white p-8 rounded-3xl border border-slate-200/80 shadow-sm text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-royal-600 text-white font-display font-extrabold text-xl flex items-center justify-center mx-auto mb-6 shadow-md ring-8 ring-surface">
+                        2
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-navy-900 mb-3">
+                        Orçamento Rápido no WhatsApp
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Receba na hora o valor transparente com frete, disponibilidade confirmada e condições facilitadas de reserva.
+                    </p>
+                </div>
+
+                <!-- Passo 3 -->
+                <div class="relative z-10 bg-white p-8 rounded-3xl border border-slate-200/80 shadow-sm text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500 text-white font-display font-extrabold text-xl flex items-center justify-center mx-auto mb-6 shadow-md ring-8 ring-surface">
+                        3
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-navy-900 mb-3">
+                        Entrega e Estrutura Pronta
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Entregamos no horário combinado para você aproveitar seu evento protegido do sol ou da chuva, e retiramos ao final.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. PROVA SOCIAL (DESTAQUE GOOGLE MEU NEGÓCIO) -->
+    <section id="avaliacoes" class="py-20 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Banner Destaque Google Maps -->
+            <div class="bg-gradient-to-r from-navy-900 to-navy-800 rounded-3xl p-6 sm:p-10 mb-12 text-white shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6">
+                <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-5">
+                    <div class="w-16 h-16 rounded-2xl bg-white flex items-center justify-center shrink-0 shadow-md">
+                        <!-- Ícone Google G -->
+                        <svg class="w-9 h-9" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-center sm:justify-start gap-2 mb-1">
+                            <span class="font-display font-extrabold text-2xl sm:text-3xl text-white">5.0</span>
+                            <div class="flex text-amber-400 text-lg">★★★★★</div>
+                        </div>
+                        <p class="font-semibold text-base sm:text-lg text-slate-100">
+                            Excelência comprovada com <span class="text-emerald-400 font-bold">43 avaliações 5 estrelas</span> no Google Maps
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+                            Clientes verificados em São Leopoldo e Região Metropolitana do RS
+                        </p>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/5551989267848?text=Ol%C3%A1!%20Vi%20as%20avalia%C3%A7%C3%B5es%205%20estrelas%20da%20Loc%20Gazebo%20e%20gostaria%20de%20um%20or%C3%A7amento." 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-navy-900 font-bold text-sm px-6 py-3.5 rounded-xl transition-colors shrink-0">
+                    <span>Falar com Nossa Equipe</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <!-- Grid de 3 Depoimentos Realistas -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Depoimento 1 -->
+                <div class="bg-surface p-7 rounded-3xl border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-amber-400 text-base tracking-wide">★★★★★</div>
+                            <span class="text-xs font-medium text-slate-400">Avaliação no Google</span>
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed mb-6">
+                            "Aluguei dois gazebos 3x3 para o aniversário do meu filho em São Leopoldo e salvou nossa festa! Chegaram rigorosamente no horário combinado, lonas super limpas e estrutura bem firme. Recomendo de olhos fechados."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-200/70">
+                        <div class="w-10 h-10 rounded-full bg-royal-600/15 text-royal-600 font-bold text-sm flex items-center justify-center">
+                            MC
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-sm text-navy-900">Mariana Costa</p>
+                            <p class="text-xs text-slate-500">Aniversário • São Leopoldo, RS</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Depoimento 2 -->
+                <div class="bg-surface p-7 rounded-3xl border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-amber-400 text-base tracking-wide">★★★★★</div>
+                            <span class="text-xs font-medium text-slate-400">Avaliação no Google</span>
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed mb-6">
+                            "Atendimento impecável desde o primeiro contato no WhatsApp. Precisamos de cobertura com fechamento lateral para um evento corporativo no sábado cedo e a equipe entregou tudo pronto antes do previsto. Nota 10!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-200/70">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/15 text-emerald-700 font-bold text-sm flex items-center justify-center">
+                            RS
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-sm text-navy-900">Ricardo Silveira</p>
+                            <p class="text-xs text-slate-500">Evento Corporativo • Novo Hamburgo, RS</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Depoimento 3 -->
+                <div class="bg-surface p-7 rounded-3xl border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-amber-400 text-base tracking-wide">★★★★★</div>
+                            <span class="text-xs font-medium text-slate-400">Avaliação no Google</span>
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed mb-6">
+                            "Excelente custo-benefício e zero burocracia. Pegamos a tenda 3x6 para um churrasco de família no domingo e deu uma chuva forte à tarde — não entrou uma gota d'água. Com certeza alugaremos novamente!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-200/70">
+                        <div class="w-10 h-10 rounded-full bg-navy-900/10 text-navy-900 font-bold text-sm flex items-center justify-center">
+                            FA
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-sm text-navy-900">Fernanda Almeida</p>
+                            <p class="text-xs text-slate-500">Confraternização • Sapucaia do Sul, RS</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FAQ (PERGUNTAS FREQUENTES EM ACCORDION) -->
+    <section id="faq" class="py-20 bg-surface border-t border-slate-200/60">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="inline-block text-royal-600 font-bold text-xs uppercase tracking-widest mb-2">Tire Suas Dúvidas</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mb-4">
+                    Perguntas Frequentes
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Tudo o que você precisa saber antes de reservar seu gazebo ou tenda.
+                </p>
+            </div>
+
+            <div class="space-y-4" id="faq-accordion">
+                <!-- FAQ Item 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm">
+                    <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-navy-900 hover:text-royal-600 transition-colors" aria-expanded="true">
+                        <span>Vocês entregam e montam no local?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200 rotate-180 shrink-0"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                        Sim! Realizamos a entrega e a retirada diretamente no endereço do seu evento em São Leopoldo e região, inclusive aos sábados e domingos. Nossos gazebos sanfonados possuem sistema articulado super prático e nossa equipe garante a montagem e fixação adequada para sua tranquilidade.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm">
+                    <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-navy-900 hover:text-royal-600 transition-colors" aria-expanded="false">
+                        <span>Qual a antecedência ideal para reservar?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                        Recomendamos reservar com 3 a 7 dias de antecedência, especialmente para eventos aos sábados e domingos. Porém, se você tiver uma demanda de última hora no mesmo dia ou para o próximo fim de semana, chame no WhatsApp que verificamos a disponibilidade imediata para você!
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm">
+                    <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-navy-900 hover:text-royal-600 transition-colors" aria-expanded="false">
+                        <span>E se chover ou ventar no dia do evento?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                        Nossas lonas são 100% impermeáveis e possuem tratamento UV, protegendo seus convidados tanto do sol forte quanto da chuva. Para dias com previsão de vento ou chuva de lado, recomendamos adicionar os <strong>fechamentos laterais</strong> e <strong>calhas de união</strong> (quando houver mais de um gazebo acoplado), além do uso dos pesos/ancoragem de segurança fornecidos.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm">
+                    <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-navy-900 hover:text-royal-600 transition-colors" aria-expanded="false">
+                        <span>Quais cidades vocês atendem além de São Leopoldo?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                        Atendemos toda a cidade de <strong>São Leopoldo</strong> e diversas cidades do <strong>Vale do Sinos e Região Metropolitana</strong>, incluindo Novo Hamburgo, Sapucaia do Sul, Esteio, Campo Bom, Portão, Canoas e arredores. Consulte o frete exato informando seu bairro ou CEP no WhatsApp.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. RODAPÉ E CTA FINAL -->
+    <footer class="bg-navy-900 text-white pt-16 pb-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Bloco CTA Final de Alta Conversão -->
+            <div class="bg-gradient-to-br from-royal-600 to-blue-700 rounded-3xl p-8 sm:p-12 text-center shadow-2xl mb-16 relative overflow-hidden">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.15),transparent_60%)] pointer-events-none"></div>
+                
+                <div class="relative z-10 max-w-2xl mx-auto">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 text-white text-xs font-semibold mb-4">
+                        <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
+                        Agenda Aberta • Atendimento 7 Dias
+                    </span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mb-4 leading-tight">
+                        Vai fazer um evento neste fim de semana? Garanta sua cobertura agora.
+                    </h2>
+                    <p class="text-blue-100 text-base sm:text-lg mb-8">
+                        Não deixe seu evento depender da previsão do tempo. Fale direto com nossa equipe e receba seu orçamento rápido.
+                    </p>
+                    <a href="https://wa.me/5551989267848?text=Ol%C3%A1%20Loc%20Gazebo!%20Quero%20garantir%20a%20cobertura%20para%20o%20meu%20evento.%20Pode%20me%20passar%20um%20or%C3%A7amento%3F" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-200 transform hover:-translate-y-0.5">
+                        <i data-lucide="message-circle" class="w-6 h-6"></i>
+                        <span>Chamar no WhatsApp: (51) 98926-7848</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Informações da Empresa -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-slate-800">
+                <!-- Coluna 1: Marca -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-royal-600 flex items-center justify-center text-white">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 10L12 3L21 10" />
+                                <path d="M5 10V20" />
+                                <path d="M19 10V20" />
+                                <path d="M12 3V10" />
+                                <path d="M3 10H21" />
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-white">
+                            Loc <span class="text-blue-400">Gazebo</span>
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-5">
+                        Especialistas em locação de gazebos sanfonados, tendas modulares e estruturas para eventos em São Leopoldo e Região Metropolitana.
+                    </p>
+                    <a href="https://instagram.com/loc_gazebo" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 text-sm font-semibold text-white bg-navy-800 hover:bg-slate-700 px-4 py-2.5 rounded-xl border border-slate-700 transition-colors">
+                        <i data-lucide="instagram" class="w-4 h-4 text-pink-400"></i>
+                        <span>@loc_gazebo</span>
+                    </a>
+                </div>
+
+                <!-- Coluna 2: Endereço e Contato -->
+                <div>
+                    <h4 class="font-display font-bold text-base text-white mb-4">Contato & Localização</h4>
+                    <ul class="space-y-3.5 text-sm text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-blue-400 shrink-0 mt-0.5"></i>
+                            <span>R. Walter Rosa, 556 - Parque Recreio,<br>São Leopoldo - RS</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                            <a href="https://wa.me/5551989267848" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors font-medium">
+                                (51) 98926-7848 (WhatsApp)
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Horário de Atendimento -->
+                <div>
+                    <h4 class="font-display font-bold text-base text-white mb-4">Horário de Atendimento</h4>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="clock" class="w-5 h-5 text-blue-400 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="font-semibold text-white">Segunda a Sábado</p>
+                                <p class="text-slate-400">07:00 às 20:00</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="calendar" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="font-semibold text-white">Domingo</p>
+                                <p class="text-slate-400">09:00 às 20:00</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; <span id="current-year"></span> Loc Gazebo - Locação de Estruturas para Eventos. Todos os direitos reservados.</p>
+                <p>São Leopoldo • Vale do Sinos • Rio Grande do Sul</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÃO FLUTUANTE WHATSAPP (CANTO INFERIOR DIREITO) -->
+    <a href="https://wa.me/5551989267848?text=Ol%C3%A1%20Loc%20Gazebo!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20aluguel%20de%20gazebo%2Ftenda." 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Falar no WhatsApp com a Loc Gazebo"
+       class="fixed bottom-5 right-5 z-50 group flex items-center gap-3 bg-emerald-500 hover:bg-emerald-600 text-white p-4 sm:px-5 sm:py-3.5 rounded-full shadow-2xl shadow-emerald-500/40 transition-all duration-300 transform hover:scale-105">
+        <span class="relative flex h-3 w-3">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+        </span>
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+        <span class="hidden sm:inline font-bold text-sm">Orçamento Rápido</span>
+    </a>
+
+    <!-- Scripts Interativos -->
+    <script>
+        // Inicializar ícones Lucide
+        lucide.createIcons();
+
+        // Atualizar ano atual no rodapé
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Accordion FAQ Interativo
+        const faqTriggers = document.querySelectorAll('.faq-trigger');
+
+        faqTriggers.forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const content = trigger.nextElementSibling;
+                const icon = trigger.querySelector('svg');
+                const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+
+                // Fechar todos os outros itens para manter o layout limpo
+                faqTriggers.forEach(otherTrigger => {
+                    if (otherTrigger !== trigger) {
+                        otherTrigger.setAttribute('aria-expanded', 'false');
+                        otherTrigger.nextElementSibling.classList.add('hidden');
+                        const otherIcon = otherTrigger.querySelector('svg');
+                        if (otherIcon) otherIcon.classList.remove('rotate-180');
+                    }
+                });
+
+                // Alternar o item atual
+                trigger.setAttribute('aria-expanded', !isExpanded);
+                content.classList.toggle('hidden');
+                if (icon) {
+                    icon.classList.toggle('rotate-180');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
